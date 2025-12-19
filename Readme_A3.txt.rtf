@@ -1,0 +1,85 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Bold;\f2\froman\fcharset0 Times-Roman;
+\f3\fswiss\fcharset0 Arial-BoldMT;\f4\fswiss\fcharset0 ArialMT;\f5\froman\fcharset0 TimesNewRomanPS-BoldMT;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c0\c1\c1;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh18000\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs42 \cf0     Assignment 3 - 
+\f1\b\fs48 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Fleet Highway Simulator\
+\pard\pardeftab720\sl312\slmult1\partightenfactor0
+
+\f2\b0\fs36 \cf0 \strokec2 Introduction:\
+
+\f3\b\fs28 The Fleet Highway Simulator is a Java Swing\'96based project that illustrates how multiple vehicles move along a highway simultaneously. Each vehicle runs in its thread, helping to provide an understanding of how concurrent tasks work in Java. Since all the vehicles share the same distance on the highway, the simulator will naturally point out what may go wrong when threads attempt to access a shared resource without using proper control. These issues-known as race conditions-are then fixed using a ReentrantLock, making it easy to understand how synchronisation keeps shared data accurate and consistent.
+\f4\b0 \
+
+\f3\b\fs60 \strokec2 \
+Steps to compile, run and test the program:\
+
+\fs36 Compile:\
+     javac HighwaySimulator.java
+\fs28 \
+
+\fs36 Run:\
+     java HighwaySimulator\
+\
+Test the program :\
+\
+
+\fs28 1.Start the GUI.\
+2.Click the Load From CSV File to import vehicle data.\
+3.Press Start to start the simulation.\
+4.Watch vehicles move and the distance counter update.\
+5.Flip Enable Synchronisation to compare the behaviors of race-condition vs. synchronised.\
+6.Control the simulation using the buttons - Pause, Resume, Stop, Reset, and Refuel.\
+
+\fs36 \
+\pard\pardeftab720\partightenfactor0
+
+\fs60 \cf0 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\fs48 \cf0 Overview of the design and GUI layout :
+\fs36 \
+
+\fs28 \cf3 \strokec2 The design and GUI layout of the simulator is clean and easy to follow. On top, the highway distance counter keeps track of the total distance covered by all vehicles. Below that, the main control panel contains buttons for Load, Start, Pause, Resume, Stop, Reset, Refuel All, and an option to enable synchronisation.Each vehicle is displayed on an individual card that outlines model, distance, speed, fuel, and current status, along with a Refuel button for individual control. At the bottom, the simulation log records every event in real time, making it clear how the system would behave with or without synchronisation.\
+\
+
+\fs48 Race Condition Description & Synchronisation Fix:
+\fs28 \
+All vehicles in the simulator are updating the common highwayDistance at the same time. Under unsynchronised circumstances, such updates conflict with each other, yielding an erroneous or lower final distance than expected. That's the race condition.\
+
+\fs36 \'97\'97\'97> 
+\f5 Before Synchronisation (Race Condition):
+\f3\fs28 \
+Vehicles overwrite each other's updates and the final highway distance is incorrect.The log clearly shows data loss, for example:\
+\'93Data Loss: 32.0 km (due to race condition)\'94, Resulted in the counter shows 25 km, while the expected total was 57 km.\
+
+\fs36 \'97\'97\'97\'97->
+\f5 After Synchronisation :
+\f3\fs28 \
+When ReentrantLock is used to synchronise the shared variable,Each of the vehicles safely updates the highway distance one after the other and the final result is equal to the anticipated total.The log confirms no data loss, e.g.:\
+\'93Data Loss: 0.0 km (due to race condition)\'94, shows the counter and expected distance both as 24 km.\
+This clearly shows how proper synchronisation removes the race condition, keeping the simulation accurate.\
+\
+
+\fs48 GUI Thread-Safety & Event Dispatch Thread (EDT):
+\fs28 \
+Since this project uses Java Swing, any UI updates have to occur on the Event Dispatch Thread - EDT. Swing is not thread-safe, meaning updates of labels, buttons, or panels directly from threads running a simulation result in flickering, freezing, or an inconsistent UI state .In order to avoid this ,All GUI changes should be wrapped in SwingUtilities.invokeLater() or invokeAndWait(). Simulation threads should only update shared data; the EDT should refresh the GUI. This will keep the interface smooth, responsive, and safe when there are several background threads running.\
+
+\fs50 Conclusion:\
+
+\fs28 This project gives  real-time vehicle simulation, multithreading, and a very clean Swing-based interface together, with the express purpose of demonstrating how concurrency really works in practice. It showcases how race conditions can appear in shared data and how a simple fix-like using ReentrantLock-keeps everything accurate. The simulator also follows proper Swing design, updating the UI safely through the Event Dispatch Thread. With features like pausing, resuming, refueling, and synchronised updates, the application provides a complete and easy-to-understand example for any student or teacher of multithreading and GUI programming.\
+\
+\
+\
+\
+\
+\
+\
+\
+}

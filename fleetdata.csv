@@ -1,0 +1,6 @@
+Type,ID,Model,MaxSpeed,FuelLevel,Efficiency,MaintenanceNeeded,AdditionalData1,AdditionalData2,AdditionalData3,AdditionalData4,AdditionalData5
+Car,C001,Thar,180,45.50,15.00,false,4,5,3
+Truck,T001,Mahendra,160,80.00,8.00,false,6,5000.00,2500.00
+Bus,B001,Volvo Bus,120,200.00,10.00,false,8,500.00,200.00,50,35
+Airplane,A001,Boeing,900,1000.00,5.00,false,10000.00,10000.00,5000.00,200,150
+CargoShip,CS001,Maersk Ship,50,500.00,4.00,false,true,50000.00,25000.00

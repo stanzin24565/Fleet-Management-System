@@ -1,0 +1,278 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\froman\fcharset0 Times-Bold;\f2\fmodern\fcharset0 Courier;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red109\green109\blue109;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c50196\c50196\c50196;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh18000\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+
+\f0\fs48 \cf0  FLEET MANAGEMENT SYSTEM \
+It extends the Transportation Fleet Management System with advanced Java Collections Framework and File I/O capabilities. The system now behaves as a data-driven application that can dynamically manage vehicles, perform efficient data operations, and persist data between program runs.\
+\
+
+\fs72 1. INSTRUCTIONS TO COMPILE AND RUN:
+\fs48 \
+\
+In order to compile the program, open the terminal or command prompt\
+in the directory containing all the .java files. Then the following\
+command can be used to compile all Jet files simultaneously:\
+\
+javac *.java\
+\
+This shall put together all the source files and produce.class files that\
+are required to run the program.\
+Once the compilation is finished you can run the program with the\
+following command:\
+\
+java Main\
+\
+This will initiate the program and will take the menu-driven Command-\
+Line Interface (CLI) where you can interact with the fleet management\
+system.\
+\
+
+\fs68 2.COLLECTIONS USAGE AND JUSTIFICATION:
+\fs72 \
+
+\fs48 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 \expnd0\expndtw0\kerning0
+1.ArrayList<Vehicle> (Primary Fleet Storage)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 The main fleet of vehicles is stored in an 
+\f2 ArrayList<Vehicle>
+\f0 , which provides a flexible and efficient structure for managing vehicle data. Its ability to 
+\f1\b dynamically resize
+\f0\b0  removes any fixed capacity limitations, allowing vehicles to be added or removed easily. The 
+\f2 ArrayList
+\f0  also offers 
+\f1\b fast sequential access
+\f0\b0 , with O(1) performance for index-based operations, making it ideal for frequent lookups and iterations. Additionally, since it 
+\f1\b preserves insertion order
+\f0\b0 , the display of vehicles remains consistent across different sessions. Overall, it\'92s the most suitable choice for a fleet that is frequently modified and iterated over.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 2.HashSet<String> (Distinct Model Tracking)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 To ensure each vehicle model name in the fleet is 
+\f1\b unique
+\f0\b0 , a 
+\f2 HashSet<String>
+\f0  is used. This collection provides 
+\f1\b constant-time performance (O(1))
+\f0\b0  for basic operations like adding, removing, or checking if a model exists. It automatically prevents duplicates, which removes the need for manual validation when entering new data. This makes it especially useful for 
+\f1\b tracking unique identifiers
+\f0\b0  such as model names, and it performs efficiently even as the dataset grows larger.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 3.TreeSet<String> (Sorted Model Management)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 For maintaining an 
+\f1\b alphabetically sorted list
+\f0\b0  of all vehicle models, a 
+\f2 TreeSet<String>
+\f0  is implemented. It automatically arranges the data in 
+\f1\b natural order
+\f0\b0 , eliminating the need for manual sorting operations. With a time complexity of 
+\f1\b O(log n)
+\f0\b0  for most operations, it provides a good balance between speed and organization. The 
+\f2 TreeSet
+\f0  is perfect for cases where 
+\f1\b sorted views
+\f0\b0  or 
+\f1\b range-based queries
+\f0\b0  are required, ensuring that all model-related data is both easily accessible and neatly ordered.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 4.Additional Collection Features\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 Beyond the core collections, the program takes advantage of several 
+\f1\b utility methods
+\f0\b0  and modern Java features. The 
+\f2 Collections.sort()
+\f0  method is combined with 
+\f1\b custom comparators
+\f0\b0  to enable multiple sorting strategies \'97 such as sorting by speed, efficiency, or model name. The 
+\f2 Collections.max()
+\f0  and 
+\f2 Collections.min()
+\f0  methods are used to quickly identify vehicles with extreme values (like the fastest or most efficient vehicle). Additionally, the 
+\f1\b Stream API
+\f0\b0  is used for more 
+\f1\b declarative and analytical data processing
+\f0\b0 , allowing filtering, mapping, and aggregation with concise syntax. Finally, enhanced iteration patterns, including 
+\f1\b for-each loops
+\f0\b0  and 
+\f1\b iterators
+\f0\b0 , make data traversal cleaner and safer.\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+\cf0 \kerning1\expnd0\expndtw0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+
+\fs72 \cf0 \
+3.FILE I/O IMPLEMENTATION:
+\fs96 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+
+\fs48 \cf0 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 \expnd0\expndtw0\kerning0
+Enhanced CSV Format\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 The program uses an 
+\f1\b improved CSV format
+\f0\b0  to make saving and loading data both simple and reliable. Each file starts with a 
+\f1\b clear header row
+\f0\b0 , so it\'92s easy to understand what each column represents. All important details about every vehicle are saved, including its 
+\f1\b type
+\f0\b0 , 
+\f1\b basic specs
+\f0\b0 , 
+\f1\b fuel level
+\f0\b0 , 
+\f1\b consumption rate
+\f0\b0 , and 
+\f1\b maintenance information
+\f0\b0 . The file also keeps track of 
+\f1\b type-specific details
+\f0\b0  like how many passengers a bus can carry or how much cargo a truck can hold. This format is designed to be both 
+\f1\b readable for humans
+\f0\b0  and 
+\f1\b structured enough for the program to parse
+\f0\b0  easily, ensuring that no information is lost between runs.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 Save Operation Features\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 When the program saves data, it uses the 
+\f2 saveToEnhancedFile()
+\f0  method. This method handles everything automatically ,from checking that the data is valid to writing it neatly into the CSV file. It uses 
+\f1\b try-with-resources
+\f0\b0 , which means the file is safely closed even if something goes wrong. If an error does happen, the program catches it and displays a 
+\f1\b clear, helpful message
+\f0\b0  instead of crashing. Every time data is saved, it keeps the 
+\f1\b entire state of all vehicles intact
+\f0\b0 , so when the program is restarted, everything looks exactly the same as before.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 Load Operation Features\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 The 
+\f2 loadFromEnhancedFile()
+\f0  method is in charge of reading data back into the program. It carefully 
+\f1\b parses each record
+\f0\b0 , figures out what type of vehicle it is, and rebuilds it with all of its details  including fuel efficiency, cargo or passenger numbers, and maintenance status. If it runs into any bad or incomplete data, it doesn\'92t stop the whole process; instead, it 
+\f1\b skips the faulty line
+\f0\b0  and keeps loading the rest. This makes the loading process smooth and reliable, even when the input file isn\'92t perfect.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b \cf0 Error Handling Strategy\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0 \cf0 To make sure everything runs smoothly, the program has a 
+\f1\b strong error-handling system
+\f0\b0 . If the file isn\'92t found, it shows a friendly message explaining what went wrong. If there\'92s an input/output problem, it reports it clearly without stopping the program. The code also checks and validates data before using it, to avoid type or format errors. In short, even when things don\'92t go perfectly, the program 
+\f1\b handles problems gracefully
+\f0\b0   no crashes, no data loss, just clear feedback for the user.\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+\cf0 \kerning1\expnd0\expndtw0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qj\partightenfactor0
+
+\fs72 \cf0 4.SAMPLE RUN DEMONSTRATION:
+\fs48 \
+\
+\
+ENHANCED FLEET MANAGEMENT SYSTEM \
+1. Add Vehicle\
+2. Remove Vehicle\
+3. Start Journey\
+4. Refuel Vehicle\
+5. Perform Maintenance\
+6. Generate Basic Report\
+7. Generate Enhanced Report\
+8. Save Fleet (Enhanced CSV)\
+9. Load Fleet (Enhanced CSV)\
+10. Search by Type\
+11. List Vehicles Needing Maintenance\
+12. Collection Operations\
+13. Exit\
+\
+Choose an option: 12\
+\
+COLLECTION OPERATIONS \
+1. Display Distinct Models\
+2. Display Sorted Models\
+3. Sort Fleet by Max Speed\
+4. Sort Fleet by Model Name\
+5. Sort Fleet by Fuel Efficiency\
+6. Show Fastest Vehicle\
+7. Show Slowest Vehicle\
+\
+Choose an option: 1\
+Distinct Models: [Thar,, Boeing , Maersk Ship]\
+\
+Choose an option: 2\
+Alphabetically Sorted Models: [Boeing , Maersk Ship, Thar]\
+\
+Choose an option: 3\
+Fleet sorted by Max Speed (descending).\
+ID: A001, Model: Boeing 737, Max Speed: 900.00 km/h, Current Mileage: 0.00 km\
+ID: C001, Model: Thar, Max Speed: 180.00 km/h, Current Mileage: 0.00 km\
+ID: CS001, Model: Maersk Ship, Max Speed: 50.00 km/h, Current Mileage: 0.00 km\
+\
+Choose an option: 6\
+Fastest Vehicle:\
+ID: A001, Model: Boeing 737, Max Speed: 900.00 km/h, Current Mileage: 0.00 km\
+\
+Choose an option: 7\
+Generate Enhanced Report\
+\
+ ENHANCED FLEET REPORT \
+Total vehicles: 4\
+Distinct models: 4\
+\
+Model Information \
+Distinct models: Thar, , Boeing , Maersk Ship\
+Alphabetically sorted models: Boeing , Maersk Ship, Toyota Camry\
+\
+Speed Analysis \
+Fastest vehicle: Boeing  (900.00 km/h)\
+Slowest vehicle: Maersk Ship (50.00 km/h)\
+\
+Efficiency Analysis \
+Average fuel efficiency: 8.25 km/l\
+Vehicles needing maintenance: 0\
+\
+Choose an option: 8\
+Enter filename to save (with .csv extension): fleet.csv\
+Fleet data successfully saved to: fleet.csv\
+\
+SAMPLE CSV OUTPUT (fleet.csv):\
+Type,ID,Model,MaxSpeed,FuelLevel,Efficiency,MaintenanceNeeded,AdditionalData\
+Car,C001,Thar,180.00,45.50,15.00,false,4,5,3\
+Truck,T001,Ford,160.00,80.00,8.00,false,6,5000.00,2500.00\
+Airplane,A001,Boeing,900.00,1000.00,5.00,false,10000.00,10000.00,5000.00,200,150\
+CargoShip,CS001,Maersk Ship,50.00,500.00,4.00,false,true,50000.00,25000.00\
+\
+}
